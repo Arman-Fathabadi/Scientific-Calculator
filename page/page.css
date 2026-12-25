@@ -53,8 +53,9 @@ main {
 .app {
     position: relative;
     grid-area: 1 / 2 / 3;
-    width: 602px;
-    height: 902px;
+    width: 600px;
+    height: 900px;
+    margin: 1px;
 }
 
 #display {
@@ -162,8 +163,8 @@ a:hover {
 /* A picture of the calculator stands in for it, in exactly the same place, until Java is ready. */
 #cover {
     position: absolute;
-    inset: 1px;
-    border-radius: 10px 10px 0 0;
+    inset: 0;
+    box-shadow: 0 0 0 1px #000;
     background:
         var(--cover) 0 20px / 600px 880px no-repeat,
         #6c9cd6;
@@ -183,12 +184,6 @@ a:hover {
     background: var(--note);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-}
-
-/* CheerpJ's own frame around the display. */
-#display > .cheerpjNC {
-    border: 0;
-    background: none;
 }
 
 /* Tablets and phones: the calculator below its title, everything else after it. */

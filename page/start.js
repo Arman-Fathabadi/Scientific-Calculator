@@ -50,7 +50,7 @@
                 status.textContent = done < total ? `Loading Java, ${Math.round((100 * done) / total)}%` : 'Opening the calculator';
             },
         });
-        cheerpjCreateDisplay(602, 902, display);
+        cheerpjCreateDisplay(600, 900, display);
         const folder = location.pathname.replace(/[^/]*$/, '');
         await cheerpjRunMain('ScientificCalculator', `/app${folder}ScientificCalculator.jar`, dark ? 'dark' : 'light');
     } catch (error) {
