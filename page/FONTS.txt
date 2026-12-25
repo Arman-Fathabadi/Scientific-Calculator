@@ -1,0 +1,3 @@
+Anybody, copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Atkinson Hyperlegible Next, copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+Both are used under the SIL Open Font License 1.1: https://openfontlicense.org

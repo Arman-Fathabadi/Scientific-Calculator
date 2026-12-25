@@ -624,7 +624,7 @@ public class ScientificCalculator extends JFrame implements ActionListener, KeyL
                         return;
                     }
                     func = "√";
-                    tempResult = value.sqrt(MathContext.DECIMAL128);
+                    tempResult = BigDecimalMath.sqrt(value, MathContext.DECIMAL128);
                 }
                 clearTextArea();
 
@@ -1355,6 +1355,20 @@ public class ScientificCalculator extends JFrame implements ActionListener, KeyL
             BigDecimal c = cos(x, mc);
             if (c.compareTo(BigDecimal.ZERO) == 0) throw new ArithmeticException("Tan of PI/2 is undefined");
             return sin(x, mc).divide(c, mc);
+        }
+
+        // Newton's method. BigDecimal.sqrt needs Java 9, and the calculator runs on Java 8 too.
+        public static BigDecimal sqrt(BigDecimal x, MathContext mc) {
+            if (x.signum() == 0) return BigDecimal.ZERO;
+            int shift = (x.precision() - x.scale()) / 2 * 2;
+            BigDecimal small = x.movePointLeft(shift); // Between 0.01 and 10, so a double can hold it.
+            MathContext extra = new MathContext(mc.getPrecision() + 8);
+            BigDecimal two = BigDecimal.valueOf(2);
+            BigDecimal root = BigDecimal.valueOf(Math.sqrt(small.doubleValue()));
+            for (int digits = 15; digits < extra.getPrecision(); digits *= 2) {
+                root = root.add(small.divide(root, extra)).divide(two, extra);
+            }
+            return root.movePointRight(shift / 2).round(mc).stripTrailingZeros();
         }
     }
 
