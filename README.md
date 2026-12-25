@@ -7,7 +7,7 @@ A scientific calculator with a lot of power and created in Java swing. Supports 
 **[Try it out in your browser →](https://scientific-calculator-one-ebon.vercel.app/)**
 
 No need to install anything. Runs on CheerpJ.
-> **New:** Dark/Light Mode Germany Contributor: Added Theme Sync and Settings Menu with Dark/Light Mode with a Theme Sync Toggle to match the theme to your liking!
+> **Dark/Light Mode**, added by a contributor from Germany: the page follows your device's theme, or you pick light or dark yourself.
 
 ## Features
 
@@ -58,4 +58,11 @@ git clone https://github.com/Arman-Fathabadi/Scientific-Calculator.git
 cd Scientific-Calculator
 javac ScientificCalculator.java
 java ScientificCalculator
+```
+
+### Update the web demo
+
+The demo runs `ScientificCalculator.jar`. After changing the code, build it again (needs a JDK 9 or newer) and commit the new file:
+```bash
+bash build_demo.sh
 ```
